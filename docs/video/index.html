@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: Inter; font-weight: 500; src: url(assets/fonts/inter-latin-500-normal.woff2) format("woff2"); }
+      @font-face { font-family: Inter; font-weight: 600; src: url(assets/fonts/inter-latin-600-normal.woff2) format("woff2"); }
+
+      :root { --bg: #ededed; --text: #111111; --muted: #5a5a5a; }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); color: var(--text); font: 500 20px/1.4 Inter, system-ui, sans-serif; }
+      #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+
+      /* One scene: a caption on top and a real screenshot of the app below it. */
+      .scene { position: absolute; inset: 0; opacity: 0; }
+      .step { position: absolute; left: 192px; top: 36px; font-size: 28px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+      .caption { position: absolute; left: 192px; top: 84px; font-size: 56px; font-weight: 600; letter-spacing: -.01em; }
+      .shot { position: absolute; left: 192px; top: 172px; width: 1536px; height: 864px; border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 30px 80px rgba(0, 0, 0, .22), 0 0 0 1px rgba(0, 0, 0, .08); }
+      .shot img { display: block; width: 100%; height: 100%; transform-origin: 50% 40%; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="36" data-width="1920" data-height="1080" data-fps="30">
+      <div class="scene" id="s1">
+        <div class="step">1 · Home</div>
+        <div class="caption">Say what the song is about.</div>
+        <div class="shot"><img src="assets/screens/01-home.png" alt="The Home page of Minstrel" /></div>
+      </div>
+      <div class="scene" id="s2">
+        <div class="step">2 · Connections</div>
+        <div class="caption">Add your own music key.</div>
+        <div class="shot"><img src="assets/screens/04-connections-added.png" alt="The Connections page with one music key" /></div>
+      </div>
+      <div class="scene" id="s3">
+        <div class="step">3 · Studio</div>
+        <div class="caption">Describe the song in one line.</div>
+        <div class="shot"><img src="assets/screens/05-studio-form.png" alt="The Studio form with a song idea" /></div>
+      </div>
+      <div class="scene" id="s4">
+        <div class="step">4 · Takes</div>
+        <div class="caption">Two takes arrive. Play one at once.</div>
+        <div class="shot"><img src="assets/screens/07-studio-takes.png" alt="The Studio with two takes and the player" /></div>
+      </div>
+      <div class="scene" id="s5">
+        <div class="step">5 · Library</div>
+        <div class="caption">Every take stays in your library.</div>
+        <div class="shot"><img src="assets/screens/08-library.png" alt="The Library with two songs" /></div>
+      </div>
+    </div>
+
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true, defaults: { ease: "power2.out" } });
+      // Each scene lasts 7 s, with a 0.5 s fade at both ends. The last scene stays to the end.
+      const SCENES = [["#s1", 0, 6.5], ["#s2", 6.5, 7], ["#s3", 13.5, 7], ["#s4", 20.5, 8], ["#s5", 28.5, 7.5]];
+      SCENES.forEach(([id, t, len], i) => {
+        tl.fromTo(id, { opacity: 0 }, { opacity: 1, duration: 0.5 }, t);
+        tl.fromTo(`${id} img`, { scale: 1 }, { scale: 1.04, duration: len, ease: "none" }, t);
+        tl.fromTo(`${id} .caption`, { y: 14 }, { y: 0, duration: 0.6 }, t);
+        if (i < SCENES.length - 1) tl.to(id, { opacity: 0, duration: 0.5, ease: "power2.in" }, t + len - 0.5);
+      });
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

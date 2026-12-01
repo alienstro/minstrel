@@ -2,6 +2,10 @@
 
 Minstrel is a monorepo with a Next.js web app and a NestJS API.
 
+[![Minstrel demo](docs/media/minstrel-demo.gif)](docs/media/minstrel-demo.mp4)
+
+The GIF is a preview. Select it to watch the 36 s demo video (MP4, no audio). The source of the video is in `docs/video/`.
+
 ## Structure
 
 | Path              | Package          | Description                         |
